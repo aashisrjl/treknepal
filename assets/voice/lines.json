@@ -1,0 +1,562 @@
+{
+"namaste": {
+"ro": "Namaste!",
+"en": "",
+"ne": "नमस्ते!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2",
+"kid"
+]
+},
+"kaha": {
+"ro": "Namaste! Kahaa jaane?",
+"en": "Where are you going?",
+"ne": "नमस्ते! कहाँ जाने?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"bistarai": {
+"ro": "Bistarai, bistarai!",
+"en": "Slowly, slowly!",
+"ne": "बिस्तारै, बिस्तारै!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"khana": {
+"ro": "Namaste! Khaana khaanu bhayo?",
+"en": "Have you eaten?",
+"ne": "नमस्ते! खाना खानुभयो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"yatra": {
+"ro": "Ramro yatra hos!",
+"en": "Have a good trip!",
+"ne": "राम्रो यात्रा होस्!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"tashi": {
+"ro": "Tashi delek!",
+"en": "Sherpa greeting: good luck to you",
+"ne": "ताशी देलेक!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"namcheclose": {
+"ro": "Namaste! Namche najikai chha.",
+"en": "Namche is close now.",
+"ne": "नमस्ते! नाम्चे नजिकै छ।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"chiso": {
+"ro": "Chiso chha, hoina?",
+"en": "Cold, isn't it?",
+"ne": "चिसो छ, होइन?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"kahabata": {
+"ro": "Namaste! Kahaa-baata aaunu bhayo?",
+"en": "Where are you from?",
+"ne": "नमस्ते! कहाँबाट आउनुभयो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2",
+"kid"
+]
+},
+"pani": {
+"ro": "Paani dherai piunus hai.",
+"en": "Drink lots of water.",
+"ne": "पानी धेरै पिउनुस् है।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"baato": {
+"ro": "Namaste! Baato dinus hai.",
+"en": "Please let me pass.",
+"ne": "नमस्ते! बाटो दिनुस् है।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"bhari": {
+"ro": "Bhaari chha, tara thik chha!",
+"en": "It's heavy, but it's fine!",
+"ne": "भारी छ, तर ठिक छ!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"k_choc": {
+"ro": "Namaste! Chocolate?",
+"en": "",
+"ne": "नमस्ते! चकलेट?",
+"voices": [
+"kid"
+]
+},
+"k_photo": {
+"ro": "Photo, photo! Namaste!",
+"en": "",
+"ne": "फोटो, फोटो! नमस्ते!",
+"voices": [
+"kid"
+]
+},
+"s_come": {
+"ro": "Namaste! Aaunus, hernus! Ramro daam.",
+"en": "Come, have a look! Good price.",
+"ne": "नमस्ते! आउनुस्, हेर्नुस्! राम्रो दाम।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"s_wool": {
+"ro": "Yak-ko oon-ko topi, panja! Dherai nyaano!",
+"en": "Yak wool hats and gloves! Very warm!",
+"ne": "याकको ऊनको टोपी, पन्जा! धेरै न्यानो!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"s_apple": {
+"ro": "Taaja syaau! Saya rupaiyaa!",
+"en": "Fresh apples! Rs 100!",
+"ne": "ताजा स्याउ! सय रुपैयाँ!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"s_flags": {
+"ro": "Lungdar, maala, sabai chha!",
+"en": "Prayer flags, malas, we have everything!",
+"ne": "लुङदार, माला, सबै छ!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"s_thanks": {
+"ro": "Dhanyabaad! Pheri aaunus!",
+"en": "Thank you! Come again!",
+"ne": "धन्यवाद! फेरि आउनुस्!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c1a": {
+"ro": "Aaja mausam ramro chha, hagi?",
+"en": "Nice weather today, isn't it?",
+"ne": "आज मौसम राम्रो छ, हगि?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c1b": {
+"ro": "Ho, himaal prasta dekhinchha.",
+"en": "Yes, you can see the mountains clearly.",
+"ne": "हो, हिमाल प्रष्ट देखिन्छ।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c2a": {
+"ro": "Timro lodge-maa paahuna dherai chhan?",
+"en": "Lots of guests at your lodge?",
+"ne": "तिम्रो लजमा पाहुना धेरै छन्?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c2b": {
+"ro": "Aa, yo hapta bhariyeko chha.",
+"en": "Yes, it's full this week.",
+"ne": "अँ, यो हप्ता भरिएको छ।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c3a": {
+"ro": "Bholi bajaar jaane ho?",
+"en": "Going to the market tomorrow?",
+"ne": "भोलि बजार जाने हो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c3b": {
+"ro": "Jaane, jaane. Aalu bechnu chha.",
+"en": "Yes. I have potatoes to sell.",
+"ne": "जाने, जाने। आलु बेच्नु छ।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c4a": {
+"ro": "Chhora kata gayo?",
+"en": "Where did your son go?",
+"ne": "छोरा कता गयो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c4b": {
+"ro": "Namche, bhaari bokera.",
+"en": "To Namche, carrying a load.",
+"ne": "नाम्चे, भारी बोकेर।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c5a": {
+"ro": "Chiya khaane?",
+"en": "Some tea?",
+"ne": "चिया खाने?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c5b": {
+"ro": "Hunchha, ek cup.",
+"en": "Sure, one cup.",
+"ne": "हुन्छ, एक कप।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c6a": {
+"ro": "Yak-haru aaudai chhan.",
+"en": "The yaks are coming.",
+"ne": "याकहरू आउँदैछन्।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"c6b": {
+"ro": "La, baato chhodau.",
+"en": "Okay, let's get off the trail.",
+"ne": "ल, बाटो छोडौँ।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"pema_hi": {
+"ro": "Namaste! Aaunus, basnus. Chiya khaanu hunchha?",
+"en": "Come in, sit down. Some tea?",
+"ne": "नमस्ते! आउनुस्, बस्नुस्। चिया खानुहुन्छ?",
+"voices": [
+"f1"
+]
+},
+"pema_more": {
+"ro": "Ajhai bhaat linus!",
+"en": "Have more rice!",
+"ne": "अझै भात लिनुस्!",
+"voices": [
+"f1"
+]
+},
+"pema_bye": {
+"ro": "Bistarai jaanus hai! Nima-laai bhetnu bhayo bhane khaana kha bhannus.",
+"en": "Go slowly! If you meet Nima, tell him to eat.",
+"ne": "बिस्तारै जानुस् है! निमालाई भेट्नुभयो भने खाना खा भन्नुस्।",
+"voices": [
+"f1"
+]
+},
+"lodge_hi": {
+"ro": "Namaste! Swaagat chha. Basnus.",
+"en": "Welcome. Please sit.",
+"ne": "नमस्ते! स्वागत छ। बस्नुस्।",
+"voices": [
+"f2"
+]
+},
+"ranger_hi": {
+"ro": "Namaste! Passport dekhaaunus.",
+"en": "Your passport, please.",
+"ne": "नमस्ते! पासपोर्ट देखाउनुस्।",
+"voices": [
+"m1"
+]
+},
+"ranger_ok": {
+"ro": "Dhanyabaad. Ramro yatra!",
+"en": "Thank you. Have a good trip!",
+"ne": "धन्यवाद। राम्रो यात्रा!",
+"voices": [
+"m1"
+]
+},
+"jorsale_hi": {
+"ro": "Namaste! Khaana tayaar chha.",
+"en": "Food is ready.",
+"ne": "नमस्ते! खाना तयार छ।",
+"voices": [
+"f2"
+]
+},
+"nima_hi": {
+"ro": "Namaste! Ma Nima hu.",
+"en": "I'm Nima.",
+"ne": "नमस्ते! म निमा हुँ।",
+"voices": [
+"m2"
+]
+},
+"nima_thanks": {
+"ro": "Dhanyabaad!",
+"en": "Thank you!",
+"ne": "धन्यवाद!",
+"voices": [
+"m2"
+]
+},
+"namche_hi": {
+"ro": "Namaste! Namche-maa swaagat chha!",
+"en": "Welcome to Namche!",
+"ne": "नमस्ते! नाम्चेमा स्वागत छ!",
+"voices": [
+"m1"
+]
+},
+"herder": {
+"ro": "Hat, hat! La, la!",
+"en": "(calling to the yaks)",
+"ne": "हट्, हट्! ल, ल!",
+"voices": [
+"m1",
+"m2"
+]
+},
+"kechha_ho": {
+"ro": "Ke chha ho?",
+"en": "What's up?",
+"ne": "के छ हो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2",
+"kid"
+]
+},
+"oho_kechha": {
+"ro": "Oho! Ke chha?",
+"en": "Oh, hey! How's it going?",
+"ne": "ओहो! के छ?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"aba_dherai": {
+"ro": "Aba dherai chhaina.",
+"en": "Not much further now.",
+"ne": "अब धेरै छैन।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"aaipugna_dai": {
+"ro": "Aaipugna laagyo dai!",
+"en": "Almost there, brother!",
+"ne": "आइपुग्न लाग्यो दाइ!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"aaipugna_didi": {
+"ro": "Aaipugna laagyo didi!",
+"en": "Almost there, sister!",
+"ne": "आइपुग्न लाग्यो दिदी!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"sanchai": {
+"ro": "Sanchai hunuhunchha?",
+"en": "Are you well?",
+"ne": "सन्चै हुनुहुन्छ?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"thik_chha": {
+"ro": "Thik chha, thik chha!",
+"en": "All good, all good!",
+"ne": "ठिक छ, ठिक छ!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"thaaknu": {
+"ro": "Thaaknu bhayo?",
+"en": "Tired?",
+"ne": "थाक्नु भयो?",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"ukaalo": {
+"ro": "Ukaalo chha, bistarai jaanus!",
+"en": "It's uphill, go slowly!",
+"ne": "उकालो छ, बिस्तारै जानुस्!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"himal_ramro": {
+"ro": "Himaal kasto ramro!",
+"en": "Aren't the mountains beautiful!",
+"ne": "हिमाल कस्तो राम्रो!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+},
+"jaau_na": {
+"ro": "Jaaun na, jaaun!",
+"en": "Come on, let's go!",
+"ne": "जाऔं न, जाऔं!",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2",
+"kid"
+]
+},
+"aaram": {
+"ro": "Ekchhin aaraam garnus.",
+"en": "Rest for a moment.",
+"ne": "एकछिन आराम गर्नुस्।",
+"voices": [
+"f1",
+"f2",
+"m1",
+"m2"
+]
+}
+}

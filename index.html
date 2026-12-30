@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Trek Nepal</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#18233a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Yatra+One&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="vignette"></div>
+
+  <div id="hud" class="hidden">
+    <div id="tl">
+      <div id="clockBox" class="panel"><span id="clock">06:45</span></div>
+      <button id="miniWrap" title="Open the map (Tab)"><canvas id="miniMap"></canvas><span class="maptag">🗺 Map <kbd>Tab</kbd></span><span id="objDot" class="objdot hidden"></span></button>
+    </div>
+
+    <div id="tr" class="panel">
+      <div class="row"><span class="k">Budget</span><span id="money">Rs 15,000</span></div>
+      <div class="row"><span class="k">Karma</span><span id="karma">0</span></div>
+      <div class="row"><span class="k">Gear</span><span id="gearName">Down jacket</span></div>
+      <div class="row"><span class="k">Pack</span><span id="pack">12 kg</span></div>
+      <div class="row"><span class="k">Sound</span><span class="btns"><button id="musHud" class="mini" title="Music (N)">🎵 On</button><button id="sndHud" class="mini" title="Sound (M)">🔊 On</button><button id="fsHud" class="mini" title="Full screen (F)">⛶</button></span></div>
+      <div class="hudbtns"><button id="bagBtn" class="setbtn" title="Your bag (B)">🎒 Bag</button><button id="mapBtn" class="setbtn" title="Map (Tab)">🗺 Map</button><button id="setBtn" class="setbtn" title="Settings (O)">⚙</button></div>
+      <div id="stamps"></div>
+    </div>
+
+    <div id="bl" class="panel">
+      <div id="alt">2,840 m</div>
+      <div class="amsline">AMS: <b id="ams">None</b> · <span id="acclim"></span></div>
+      <div class="bar"><label>Stamina</label><div class="track"><div id="barStamina" class="fill stamina"></div></div></div>
+      <div class="bar"><label>Water</label><div class="track"><div id="barWater" class="fill water"></div></div></div>
+      <div class="bar"><label>Warmth</label><div class="track"><div id="barWarmth" class="fill warmth"></div></div></div>
+    </div>
+
+    <div id="bc" class="panel"><canvas id="profile" width="520" height="92"></canvas></div>
+    <div id="br" class="panel small"><kbd>W</kbd><kbd>S</kbd> walk · <kbd>A</kbd><kbd>D</kbd> turn · <kbd>Shift</kbd> run · click: mouse look · <kbd>E</kbd> or right-click: interact / sit · <kbd>Tab</kbd> map · <kbd>B</kbd> bag · <kbd>R</kbd> bike bell · <kbd>L</kbd> lamp · <kbd>P</kbd> photo · <kbd>M</kbd> sound · <kbd>N</kbd> music · <kbd>F</kbd> full screen · <kbd>O</kbd> settings · <kbd>H</kbd> help</div>
+
+    <div id="toast" class="hidden"><div id="toastWho"></div><div id="toastText"></div></div>
+    <button id="prompt" class="hidden" title="Click, tap or press E"></button>
+    <button id="sitBtn" class="hidden" title="Sit / get up (E)">🪑 Sit down <kbd>E</kbd></button>
+    <div id="bikeBar" class="hidden"><button id="bikeOff">🚶 Get off <kbd>E</kbd></button><button id="bikeBellBtn">🔔 Bell <kbd>R</kbd></button></div>
+
+    <!-- touch controls (phones and tablets) -->
+    <div id="joy" class="touchonly"><div id="joyKnob"></div></div>
+    <div id="touchBtns" class="touchonly"><button id="tRun">🏃 Run</button><button id="tLamp">🔦</button></div>
+  </div>
+
+  <div id="photoHint" class="hidden">📷 Photo mode · press <kbd>P</kbd> to return</div>
+
+  <div id="modal" class="hidden">
+    <div class="card"><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalButtons"></div></div>
+  </div>
+
+  <div class="topbar" id="topbar">
+    <div><button data-panel="about">About</button><button data-panel="controls">Controls</button></div>
+    <div><button id="musBtn">🎵 Music on</button><button id="sndBtn">🔊 Sound on</button><button id="fsBtn">⛶ Full screen</button></div>
+  </div>
+  <div id="info" class="hidden"><div class="infocard"><div id="infoBody"></div><button id="infoClose" class="btn-ghost">Close</button></div></div>
+
+  <div id="mapView" class="hidden">
+    <div class="mapcard">
+      <div class="maphead"><div><div class="dayline"><span id="dayLabel">Day 1</span> · <span id="route">Lukla → Phakding</span></div>
+        <div class="maptime"><span id="clock2">06:45</span><span id="weather">Clear</span></div></div><button id="mapClose" class="x" title="Close (Tab or Esc)">✕</button></div>
+      <div class="mapbody"><canvas id="bigMap"></canvas>
+        <aside class="mapside"><h3>Today</h3><ul id="objectives"></ul>
+          <h3>Legend</h3><div class="legend"><span><i class="lg you"></i>You</span><span><i class="lg walked"></i>Walked</span><span><i class="lg trail"></i>Trail ahead</span><span><i class="lg river"></i>River</span><span><i class="lg goal"></i>Today's goal</span></div></aside></div>
+    </div>
+  </div>
+
+  <aside id="settings" class="hidden" aria-label="Settings">
+    <div class="sethead"><b>Settings</b><span class="muted">the game waits while this is open</span><button id="setClose" class="x" title="Close (Esc)">✕</button></div>
+    <section><h3>Sound</h3>
+      <div class="srow"><span>Music</span><div class="seg" data-set="music"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="srow"><span>Music volume</span><input type="range" min="0" max="1.5" step="0.05" data-vol="music"></div>
+      <div class="srow"><span>All sound</span><div class="seg" data-set="sound"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="srow"><span>Effects</span><input type="range" min="0" max="1.5" step="0.05" data-vol="sfx"></div>
+      <div class="srow"><span>Voices</span><input type="range" min="0" max="1.5" step="0.05" data-vol="voice"></div>
+      <div class="srow"><span>River and wind</span><input type="range" min="0" max="1.5" step="0.05" data-vol="amb"></div>
+    </section>
+    <section><h3>Scene</h3>
+      <div class="srow col"><span>Time of day</span><div class="seg wrap" data-set="hour">
+        <button data-v="5.6">Dawn</button><button data-v="7.5">Morning</button><button data-v="12">Midday</button><button data-v="17.2">Golden</button><button data-v="19.2">Dusk</button><button data-v="22">Night</button></div></div>
+      <div class="srow col"><span>Weather</span><div class="seg" data-set="weather"><button data-v="auto">Natural</button><button data-v="clear">Clear</button><button data-v="some">Some cloud</button><button data-v="cloudy">Cloudy</button></div></div>
+      <div class="srow col"><span>Clock</span><div class="seg" data-set="clock"><button data-v="1">Normal</button><button data-v="0.3">Slow</button><button data-v="0">Stopped</button></div></div>
+    </section>
+    <section><h3>Picture quality</h3>
+      <div class="srow col"><div class="seg" data-set="quality"><button data-v="auto">Auto</button><button data-v="0">Fast</button><button data-v="1">Balanced</button><button data-v="2">Best</button></div></div>
+      <p class="muted small">Auto steps down if the game gets slow.</p>
+    </section>
+    <section><h3>Controls and screen</h3>
+      <div class="srow"><span>Click to turn with the mouse</span><div class="seg" data-set="clickLook"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <p class="muted small">On: click the game once and moving the mouse turns you (Esc frees the cursor). Off: hold a mouse button and drag to look.</p>
+      <div class="srow"><span>Mouse speed</span><input type="range" min="0.3" max="2.5" step="0.05" data-set="sens"></div>
+      <div class="srow"><span>Invert mouse up/down</span><div class="seg" data-set="invert"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="srow"><span>Speech bubbles</span><div class="seg" data-set="bubbles"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="srow"><span>Key hints</span><div class="seg" data-set="hints"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="srow"><span>Full screen</span><button id="setFs" class="btn-ghost sm">⛶ Full screen</button></div>
+    </section>
+    <button id="setReset" class="btn-ghost sm">Reset to defaults</button>
+  </aside>
+
+  <div id="setup" class="hidden">
+    <div class="setup-bg" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18233a"/><stop offset=".38" stop-color="#3d4a6b"/><stop offset=".62" stop-color="#b9877f"/><stop offset=".8" stop-color="#f0bd86"/><stop offset="1" stop-color="#f6d9a6"/></linearGradient>
+        <radialGradient id="sbSun" cx=".62" cy=".56" r=".35"><stop offset="0" stop-color="#fff1c9" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sbFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6e0"/><stop offset=".5" stop-color="#c9b8c4"/><stop offset="1" stop-color="#8f8aa3"/></linearGradient>
+        <linearGradient id="sbMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6a86"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+        <linearGradient id="sbHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a3a"/><stop offset="1" stop-color="#1c2b22"/></linearGradient>
+        <linearGradient id="sbNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a1f"/><stop offset="1" stop-color="#0e1410"/></linearGradient>
+        <filter id="sbBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sbSky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="160" cy="80" r="1.2"/><circle cx="420" cy="40" r="1"/><circle cx="610" cy="120" r=".9"/><circle cx="980" cy="60" r="1.1"/><circle cx="1240" cy="110" r=".8"/><circle cx="1460" cy="50" r="1.2"/><circle cx="300" cy="170" r=".7"/><circle cx="1350" cy="190" r=".7"/></g>
+      <rect width="1600" height="900" fill="url(#sbSun)"/>
+      <!-- the high Himalaya: snow peaks catching the first light -->
+      <path d="M0 470 L90 420 L170 445 L260 360 L330 400 L420 300 L470 330 L540 250 L600 300 L660 270 L760 160 L840 250 L900 220 L960 280 L1030 210 L1090 140 L1160 230 L1230 260 L1300 200 L1380 270 L1460 240 L1530 300 L1600 280 V620 H0Z" fill="url(#sbFar)"/>
+      <path d="M760 160 L800 205 L782 200 L770 225 L752 196 L735 210 Z M1090 140 L1128 196 L1104 186 L1092 214 L1076 182 L1058 192 Z M540 250 L566 284 L548 280 L536 300 L524 276 Z M1300 200 L1330 236 L1312 232 L1300 250 L1288 230 Z" fill="#fffaf2"/>
+      <path d="M760 160 L840 250 L812 262 L790 240 L770 262 Z M1090 140 L1160 230 L1130 240 L1110 214 L1092 236 Z M420 300 L470 330 L450 345 L430 330 Z" fill="#a99bb3" opacity=".55"/>
+      <g class="cloud c1" filter="url(#sbBlur)" opacity=".55"><ellipse cx="300" cy="470" rx="260" ry="30" fill="#f7e2cf"/><ellipse cx="1200" cy="430" rx="300" ry="34" fill="#f6dcc6"/></g>
+      <path d="M0 560 L120 500 L230 540 L360 450 L470 520 L600 440 L720 520 L850 460 L980 540 L1110 470 L1240 540 L1380 480 L1500 530 L1600 500 V900 H0Z" fill="url(#sbMid)"/>
+      <path d="M0 650 L150 580 L300 620 L420 560 L560 640 L700 590 L860 660 L1000 600 L1150 650 L1300 590 L1450 640 L1600 600 V900 H0Z" fill="url(#sbHill)"/>
+      <g fill="#203626"><path d="M80 640 l10 -34 l10 34z"/><path d="M110 632 l8 -26 l8 26z"/><path d="M1380 620 l11 -36 l11 36z"/><path d="M1415 630 l8 -26 l8 26z"/><path d="M1450 640 l10 -32 l10 32z"/><path d="M640 610 l9 -28 l9 28z"/><path d="M668 618 l7 -22 l7 22z"/></g>
+      <!-- terraced fields and a small village with a chorten -->
+      <g stroke="#3e5a3b" stroke-width="2" fill="none" opacity=".8"><path d="M880 700 q140 -30 300 -6"/><path d="M860 718 q160 -30 330 -4"/><path d="M850 738 q170 -28 360 -2"/></g>
+      <g><rect x="980" y="652" width="34" height="22" fill="#efe7d8"/><path d="M976 654 h42 l-6 -9 h-30z" fill="#2f6b8f"/><rect x="992" y="660" width="6" height="7" fill="#3a2a20"/>
+        <rect x="1030" y="660" width="30" height="20" fill="#e9e1d2"/><path d="M1026 662 h38 l-5 -8 h-28z" fill="#a8321f"/><rect x="1040" y="666" width="5" height="6" fill="#3a2a20"/>
+        <rect x="1072" y="650" width="28" height="20" fill="#efe7d8"/><path d="M1068 652 h36 l-5 -8 h-26z" fill="#3c7a45"/>
+        <g transform="translate(940 672)"><rect x="-12" y="-6" width="24" height="8" fill="#e8e2d6"/><path d="M-9 -6 q9 -16 18 0z" fill="#f1ece2"/><rect x="-2" y="-26" width="4" height="12" fill="#c9a24a"/><circle cx="0" cy="-28" r="2.4" fill="#d9b24c"/></g></g>
+      <path d="M0 760 Q260 690 520 730 T1040 720 T1600 740 V900 H0Z" fill="url(#sbNear)"/>
+      <path d="M560 900 C620 820 700 790 780 760 S900 720 940 700" stroke="#8a7a62" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>
+      <!-- prayer flags strung across the foreground -->
+      <path d="M-20 120 Q400 260 820 170 T1640 150" stroke="#2a2420" stroke-width="2" fill="none"/>
+      <g class="flags">
+        <g style="--d:0s"><path d="M60 150 l26 6 l-2 34 l-26 -6z" fill="#2f63b8"/></g><g style="--d:.3s"><path d="M120 167 l26 6 l-3 34 l-26 -6z" fill="#f2efe6"/></g>
+        <g style="--d:.6s"><path d="M180 183 l26 5 l-3 34 l-26 -5z" fill="#c8331f"/></g><g style="--d:.9s"><path d="M240 196 l26 4 l-3 34 l-26 -4z" fill="#2e8b57"/></g>
+        <g style="--d:1.2s"><path d="M300 206 l26 3 l-3 34 l-26 -3z" fill="#e8b830"/></g><g style="--d:.2s"><path d="M360 213 l26 2 l-3 34 l-26 -2z" fill="#2f63b8"/></g>
+        <g style="--d:.5s"><path d="M420 217 l26 1 l-2 34 l-26 -1z" fill="#f2efe6"/></g><g style="--d:.8s"><path d="M480 217 l26 0 l-2 34 l-26 0z" fill="#c8331f"/></g>
+        <g style="--d:1.1s"><path d="M540 214 l26 -1 l-1 34 l-26 1z" fill="#2e8b57"/></g><g style="--d:.4s"><path d="M600 208 l26 -2 l-1 34 l-26 2z" fill="#e8b830"/></g>
+        <g style="--d:.7s"><path d="M660 199 l26 -3 l0 34 l-26 3z" fill="#2f63b8"/></g><g style="--d:1s"><path d="M720 188 l26 -3 l0 34 l-26 3z" fill="#f2efe6"/></g>
+        <g style="--d:.1s"><path d="M1000 160 l26 -2 l0 34 l-26 2z" fill="#c8331f"/></g><g style="--d:.4s"><path d="M1060 155 l26 -1 l0 34 l-26 1z" fill="#2e8b57"/></g>
+        <g style="--d:.7s"><path d="M1120 152 l26 0 l0 34 l-26 0z" fill="#e8b830"/></g><g style="--d:1s"><path d="M1180 151 l26 0 l0 34 l-26 0z" fill="#2f63b8"/></g>
+        <g style="--d:1.3s"><path d="M1240 151 l26 0 l0 34 l-26 0z" fill="#f2efe6"/></g><g style="--d:.2s"><path d="M1300 151 l26 0 l0 34 l-26 0z" fill="#c8331f"/></g>
+        <g style="--d:.5s"><path d="M1360 151 l26 0 l0 34 l-26 0z" fill="#2e8b57"/></g><g style="--d:.8s"><path d="M1420 151 l26 0 l0 34 l-26 0z" fill="#e8b830"/></g>
+      </g>
+    </svg></div>
+    <div class="setup-in">
+      <div class="setup-brand"><b>Trek <em>Nepal</em></b><span class="deva">ट्रेक नेपाल</span><small>Walk the trails of the Himalaya</small></div>
+      <h2>Where do you want to trek?</h2>
+      <div id="routeOpts" class="grid2"></div>
+      <h2>Guide</h2>
+      <div id="guideOpts" class="grid2"></div>
+      <div class="cols">
+        <div><h2>Who is trekking?</h2><div id="whoOpts" class="grid2 tall"></div></div>
+        <div><h2>Choose your gear</h2><div id="gearOpts" class="list"></div></div>
+      </div>
+      <div class="setup-foot"><span id="footNote">Dawa, your guide, meets you at the trailhead.</span><span class="setup-btns"><button id="backBtn" class="btn-ghost">‹ Back</button><button id="nextBtn" class="btn-red">▶ Start the trek</button></span></div>
+    </div>
+  </div>
+
+  <div id="title">
+    <div class="backdrop"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs><linearGradient id="bdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a5e"/><stop offset=".6" stop-color="#8a8f8e"/><stop offset="1" stop-color="#c9b48e"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#bdSky)"/>
+      <path d="M0 520 L180 360 L300 430 L470 250 L610 380 L760 200 L900 330 L1040 230 L1200 360 L1360 280 L1600 400 V900 H0Z" fill="#c9cfd6" opacity=".9"/>
+      <path d="M700 260 L760 200 L820 262 L790 255 L760 285 L735 258Z M430 290 L470 250 L515 296 L470 300Z M1000 262 L1040 230 L1080 268 L1040 280Z" fill="#fff"/>
+      <path d="M0 620 L240 470 L420 560 L640 430 L820 560 L1020 450 L1240 580 L1440 480 L1600 560 V900 H0Z" fill="#59636a"/>
+      <path d="M0 760 Q300 600 620 700 T1200 650 T1600 700 V900 H0Z" fill="#2c3628"/>
+      <path d="M0 860 Q400 760 800 830 T1600 800 V900 H0Z" fill="#1a2018"/></svg></div>
+    <header class="brand">
+      <h1>Trek <em>Nepal</em></h1>
+      <div class="deva">ट्रेक नेपाल</div>
+      <div class="tag">Walk the trails of the Himalaya</div>
+    </header>
+    <section class="startbox">
+      <button id="startBtn" class="btn-start">▶ Start the trek</button>
+      <div id="startNote" class="note"></div>
+      <div id="choiceSum" class="sum"></div>
+      <button id="setupBtn" class="linkbtn">Change route, guide, trekker and gear</button>
+    </section>
+  </div>
+
+  <div id="loading" class="hidden">
+    <div class="ld-in">
+      <div class="ld-brand">Trek <em>Nepal</em></div>
+      <div class="ld-deva">ट्रेक नेपाल</div>
+      <div class="ld-tip" id="ldTip"><b id="tipNe"></b><span id="tipEn"></span></div>
+      <div class="ld-music" id="ldMusic"><span class="eq"><i></i><i></i><i></i><i></i></span> Bansuri flute and madal drum</div>
+    </div>
+    <footer id="loadLine" class="loadline">
+      <div class="ltrack"><div id="loadFill" class="lfill"></div>
+        <div id="loadWalker" class="walker"><svg viewBox="0 0 40 56"><g fill="#efe6d4"><circle cx="20" cy="7" r="5"/>
+          <path d="M14 14 h12 l3 18 h-6 l-1 8 l4 14 h-5 l-4 -12 l-3 12 h-5 l3 -16 l-1 -6 h-1z"/></g>
+          <rect x="22" y="13" width="9" height="16" rx="2" fill="#c8331f"/><path d="M8 54 L13 26" stroke="#efe6d4" stroke-width="1.6"/></svg></div>
+      </div>
+      <div class="lrow"><span class="lpct">Loading <b id="loadPct">0 %</b></span><span id="loadMsg">Packing the bag</span></div>
+    </footer>
+  </div>
+
+  <div id="rotate"><div class="rot-phone"></div><b>Turn your phone sideways</b><span>Trek Nepal plays in landscape.</span></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

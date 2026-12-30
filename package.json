@@ -1,0 +1,7 @@
+{
+  "name": "trek-nepal",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node tools/build.mjs", "phone": "node tools/build.mjs && python3 tools/serve.py 8080 --phone" },
+  "devDependencies": { "esbuild": "^0.24.0", "three": "0.170.0" }
+}

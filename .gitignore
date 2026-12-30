@@ -1,0 +1,5 @@
+node_modules/
+trek-nepal.html
+site/
+.claude/settings.local.json
+.DS_Store
